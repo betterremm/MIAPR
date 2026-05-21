@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторная №7 — Синтаксическое распознавание</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Лабораторная работа №7</h1>
+      <p class="subtitle">Распознавание объектов синтаксическими методами</p>
+      <p class="desc">
+        Формальные грамматики, разбор сверху вниз и снизу вверх, синтез и классификация образов.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" id="square-section">
+        <h2>1. Грамматика квадрата</h2>
+        <p class="grammar-text">
+          <code>S → O₂</code>, <code>O₂ → a₁ a₁ O₁</code>, <code>O₁ → a₂ a₂</code>
+          (проекция правил с отношениями A, L из методички).
+        </p>
+        <div class="controls">
+          <label>
+            Терминальная цепочка
+            <input id="square-chain" type="text" placeholder="a1 a1 a2 a2" />
+          </label>
+          <label>
+            Режим разбора
+            <select id="parse-mode">
+              <option value="bottom-up">Снизу вверх (свёртывание)</option>
+              <option value="top-down">Сверху вниз (порождение)</option>
+            </select>
+          </label>
+          <button type="button" id="btn-square-parse" class="primary">Разобрать</button>
+        </div>
+        <div class="preset-row">
+          <button type="button" data-square="valid" class="chip ok">Валидный квадрат</button>
+          <button type="button" data-square="Чередование сторон" class="chip">Невалидный 1</button>
+          <button type="button" data-square="Три горизонтальных отрезка" class="chip">Невалидный 2</button>
+          <button type="button" data-square="Неверный порядок" class="chip">Невалидный 3</button>
+        </div>
+        <canvas id="square-canvas" width="480" height="280"></canvas>
+        <p id="square-meta" class="meta"></p>
+        <div id="square-log" class="log"></div>
+      </section>
+
+      <section class="panel" id="chromosome-section">
+        <h2>2. Классификация хромосом</h2>
+        <p class="grammar-text">
+          Восходящий разбор по грамматике с начальными символами
+          <code>S</code> (телоцентрическая) и <code>T</code> (V-образная).
+          Оператор <code>·</code> — связность при обходе границы по часовой стрелке.
+        </p>
+        <div class="controls">
+          <label>
+            Терминальное предложение (a–e)
+            <input id="chromosome-chain" type="text" />
+          </label>
+          <button type="button" id="btn-chromosome-parse" class="primary">Классифицировать</button>
+        </div>
+        <div class="preset-row">
+          <button type="button" data-chromosome="telocentric" class="chip ok">Телоцентрическая</button>
+          <button type="button" data-chromosome="v-shaped" class="chip">V-образная</button>
+          <button type="button" data-chromosome="invalid" class="chip">Некорректная</button>
+        </div>
+        <div class="legend">
+          <span><i class="sw a"></i>a — плечо</span>
+          <span><i class="sw b"></i>b — участок</span>
+          <span><i class="sw c"></i>c — стык</span>
+          <span><i class="sw d"></i>d — сторона</span>
+          <span><i class="sw e"></i>e — основание</span>
+        </div>
+        <canvas id="chromosome-canvas" width="640" height="220"></canvas>
+        <p id="chromosome-meta" class="meta"></p>
+        <div id="chromosome-log" class="log"></div>
+      </section>
+
+      <section class="panel" id="pdl-section">
+        <h2>3. Язык PDL (ориентированные отрезки)</h2>
+        <p class="grammar-text">
+          Терминалы — ориентированные отрезки (<code>h</code>, <code>v</code>, <code>d</code>),
+          соединение в head/tail образует граф.
+        </p>
+        <div class="controls">
+          <label>
+            Пример структуры
+            <select id="pdl-preset">
+              <option value="chain">Цепочка (head-tail)</option>
+              <option value="join">Стыковка</option>
+              <option value="diag">Диагональный фрагмент</option>
+            </select>
+          </label>
+          <button type="button" id="btn-pdl-parse" class="primary">Синтез / разбор</button>
+        </div>
+        <canvas id="pdl-canvas" width="480" height="300"></canvas>
+        <p id="pdl-meta" class="meta"></p>
+        <div id="pdl-log" class="log"></div>
+      </section>
+
+      <section class="panel theory">
+        <h2>Теория (кратко)</h2>
+        <ul>
+          <li><strong>G = ⟨Vn, Vt, P, S⟩</strong> — нетерминалы, терминалы, правила, аксиома.</li>
+          <li><strong>Синтез</strong> — разбор сверху вниз (порождение образа из S).</li>
+          <li><strong>Распознавание</strong> — разбор снизу вверх (свёртывание к S или T).</li>
+          <li>Деревья разбора — для однозначных грамматик; при неоднозначности — возвраты и эвристики.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>МиАПР — лабораторная №7 · JavaScript</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

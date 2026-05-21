@@ -1,0 +1,17 @@
+{
+  "name": "lab7-syntactic-recognition",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №7 — распознавание объектов синтаксическими методами",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve . -l 5173",
+    "dev": "npm run start"
+  },
+  "keywords": [
+    "pattern-recognition",
+    "formal-grammar",
+    "parsing",
+    "lab"
+  ],
+  "license": "MIT"
+}
