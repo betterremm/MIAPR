@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторная №8 — Вывод грамматики</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Лабораторная работа №8</h1>
+      <p class="subtitle">Автоматическая генерация текстовой информации (вывод грамматики)</p>
+      <p class="desc">
+        Три этапа: нерекурсивная грамматика → рекурсивная (слияние остатков) → упрощение
+        эквивалентных правил.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Обучающая выборка</h2>
+        <p class="hint">Терминальные цепочки (по одной на строку). Пример из методички:</p>
+        <textarea id="samples-input" rows="8" spellcheck="false"></textarea>
+        <div class="preset-row">
+          <button type="button" data-preset="default" class="chip ok">Пример: caaab, bbaab, …</button>
+          <button type="button" id="btn-infer" class="primary">Построить грамматику</button>
+          <button type="button" id="btn-generate" class="secondary">Породить цепочки</button>
+        </div>
+        <p id="meta" class="meta"></p>
+      </section>
+
+      <section class="panel stages">
+        <div class="stage">
+          <h3>Этап 1 — нерекурсивная</h3>
+          <pre id="stage1-rules"></pre>
+        </div>
+        <div class="stage">
+          <h3>Этап 2 — рекурсивная</h3>
+          <pre id="stage2-rules"></pre>
+        </div>
+        <div class="stage">
+          <h3>Этап 3 — упрощённая</h3>
+          <pre id="stage3-rules"></pre>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Покрытие выборки</h2>
+        <div id="coverage" class="coverage"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Порождённые цепочки (L(G))</h2>
+        <p id="generated" class="generated">—</p>
+      </section>
+
+      <section class="panel theory">
+        <h2>Ожидаемый результат (методичка)</h2>
+        <pre class="expected">S → cA,  S → bB
+A → aA,  B → bA
+A → b</pre>
+      </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
